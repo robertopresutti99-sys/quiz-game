@@ -1,0 +1,26 @@
+{
+  "name": "quiz-game-js",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Un quiz game premium e interattivo basato su JavaScript con design moderno e glassmorphism.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "javascript",
+    "quiz",
+    "game",
+    "glassmorphism",
+    "tailwind"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.2",
+    "tailwindcss": "^4.3.2",
+    "vite": "^5.2.0"
+  }
+}
