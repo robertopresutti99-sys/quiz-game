@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:css": "npx @tailwindcss/cli@latest -i ./src/css/styles.css -o dist/styles.css --minify",
     "preview": "vite preview"
   },
   "keywords": [
@@ -19,7 +20,7 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.2",
+    "@tailwindcss/cli": "^4.3.2",
     "tailwindcss": "^4.3.2",
     "vite": "^5.2.0"
   }

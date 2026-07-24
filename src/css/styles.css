@@ -16,7 +16,7 @@
 }
 
 html[data-theme="light"] {
-    --color-brand: oklch(0.52 0.26 270);
+    --color-brand: oklch(49.09% 0.27236 268.405);
     --color-brand-light: oklch(0.62 0.22 270);
     --color-accent: oklch(0.55 0.20 190);
     --color-surface: oklch(0.92 0.015 270);
@@ -32,32 +32,155 @@ DESIGN.CSS — Quiz Game Premium Design System
 Modern CSS with glassmorphism, animated mesh, micro-animations
 ============================================================ */
 
-/* --- Animated Mesh Background --- */
-.mesh-bg {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    background:
-        radial-gradient(ellipse 80% 60% at 20% 30%, oklch(0.35 0.25 270 / 0.4), transparent),
-        radial-gradient(ellipse 60% 50% at 80% 70%, oklch(0.30 0.20 190 / 0.35), transparent),
-        radial-gradient(ellipse 50% 70% at 50% 50%, oklch(0.25 0.15 320 / 0.25), transparent);
-    animation: mesh-drift 12s ease-in-out infinite alternate;
-}
-
-@keyframes mesh-drift {
+/* --- Fluid Aurora Background Keyframes (3D Orbit Path) --- */
+@keyframes aurora-blob-1 {
     0% {
-        background-position: 0% 0%, 100% 100%, 50% 50%;
+        transform: translate(0px, 0px) scale(1);
+        opacity: 0.85;
         filter: hue-rotate(0deg);
     }
-
+    25% {
+        transform: translate(25vw, -10vh) scale(0.6);
+        opacity: 0.45;
+        filter: hue-rotate(90deg);
+    }
     50% {
-        filter: hue-rotate(15deg);
+        transform: translate(45vw, 15vh) scale(1.4);
+        opacity: 0.95;
+        filter: hue-rotate(180deg);
     }
-
+    75% {
+        transform: translate(15vw, 30vh) scale(0.85);
+        opacity: 0.65;
+        filter: hue-rotate(270deg);
+    }
     100% {
-        background-position: 20% 40%, 60% 30%, 80% 80%;
-        filter: hue-rotate(-10deg);
+        transform: translate(0px, 0px) scale(1);
+        opacity: 0.85;
+        filter: hue-rotate(360deg);
     }
+}
+
+@keyframes aurora-blob-2 {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+        opacity: 0.8;
+        filter: hue-rotate(0deg);
+    }
+    25% {
+        transform: translate(-30vw, -15vh) scale(1.4);
+        opacity: 0.95;
+        filter: hue-rotate(-90deg);
+    }
+    50% {
+        transform: translate(-45vw, 10vh) scale(0.7);
+        opacity: 0.4;
+        filter: hue-rotate(-180deg);
+    }
+    75% {
+        transform: translate(-15vw, 25vh) scale(1.15);
+        opacity: 0.85;
+        filter: hue-rotate(-270deg);
+    }
+    100% {
+        transform: translate(0px, 0px) scale(1);
+        opacity: 0.8;
+        filter: hue-rotate(-360deg);
+    }
+}
+
+@keyframes aurora-blob-3 {
+    0% {
+        transform: translate(0px, 0px) scale(1.1);
+        opacity: 0.75;
+        filter: hue-rotate(0deg);
+    }
+    33% {
+        transform: translate(-20vw, 25vh) scale(0.5);
+        opacity: 0.3;
+        filter: hue-rotate(120deg);
+    }
+    66% {
+        transform: translate(25vw, -15vh) scale(1.35);
+        opacity: 0.9;
+        filter: hue-rotate(240deg);
+    }
+    100% {
+        transform: translate(0px, 0px) scale(1.1);
+        opacity: 0.75;
+        filter: hue-rotate(360deg);
+    }
+}
+
+@keyframes aurora-blob-4 {
+    0% {
+        transform: translate(0px, 0px) scale(0.9);
+        opacity: 0.8;
+        filter: hue-rotate(0deg);
+    }
+    25% {
+        transform: translate(20vw, -20vh) scale(1.35);
+        opacity: 0.95;
+        filter: hue-rotate(60deg);
+    }
+    50% {
+        transform: translate(35vw, -35vh) scale(0.8);
+        opacity: 0.5;
+        filter: hue-rotate(120deg);
+    }
+    75% {
+        transform: translate(10vw, -15vh) scale(1.1);
+        opacity: 0.75;
+        filter: hue-rotate(180deg);
+    }
+    100% {
+        transform: translate(0px, 0px) scale(0.9);
+        opacity: 0.8;
+        filter: hue-rotate(240deg);
+    }
+}
+
+@keyframes aurora-blob-5 {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+        opacity: 0.7;
+        filter: hue-rotate(0deg);
+    }
+    33% {
+        transform: translate(-30vw, -10vh) scale(0.5);
+        opacity: 0.3;
+        filter: hue-rotate(-120deg);
+    }
+    66% {
+        transform: translate(-15vw, 15vh) scale(1.25);
+        opacity: 0.9;
+        filter: hue-rotate(-240deg);
+    }
+    100% {
+        transform: translate(0px, 0px) scale(1);
+        opacity: 0.7;
+        filter: hue-rotate(-360deg);
+    }
+}
+
+.animate-aurora-blob-1 {
+    animation: aurora-blob-1 18s ease-in-out infinite;
+}
+
+.animate-aurora-blob-2 {
+    animation: aurora-blob-2 15s ease-in-out infinite;
+}
+
+.animate-aurora-blob-3 {
+    animation: aurora-blob-3 13s ease-in-out infinite;
+}
+
+.animate-aurora-blob-4 {
+    animation: aurora-blob-4 20s ease-in-out infinite;
+}
+
+.animate-aurora-blob-5 {
+    animation: aurora-blob-5 17s ease-in-out infinite;
 }
 
 /* --- Film Grain / Noise Overlay --- */
@@ -71,6 +194,7 @@ Modern CSS with glassmorphism, animated mesh, micro-animations
     background-repeat: repeat;
     background-size: 256px 256px;
 }
+
 /* --- Animated Gradient Border & Glow Properties --- */
 @property --border-angle {
     syntax: "<angle>";
@@ -82,6 +206,7 @@ Modern CSS with glassmorphism, animated mesh, micro-animations
     from {
         --border-angle: 0deg;
     }
+
     to {
         --border-angle: 360deg;
     }
@@ -109,7 +234,8 @@ Modern CSS with glassmorphism, animated mesh, micro-animations
     position: absolute;
     inset: -2px;
     border-radius: inherit;
-    padding: 3px; /* Border thickness */
+    padding: 3px;
+    /* Border thickness */
     background: conic-gradient(from var(--border-angle), #06b6d4, #8b5cf6, #3b82f6, #10b981, transparent 25%, transparent);
     animation: border-spin 6s linear infinite;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -129,10 +255,11 @@ Modern CSS with glassmorphism, animated mesh, micro-animations
 
 /* --- Answer Buttons --- */
 .answer-btn {
-    display: block;
+    display: flex;
+    align-items: center;
     width: 100%;
     text-align: left;
-    padding: 0.875rem 1.25rem;
+    padding: 0.75rem 1.15rem;
     border-radius: 0.875rem;
     font-weight: 500;
     font-size: 0.95rem;
@@ -144,6 +271,7 @@ Modern CSS with glassmorphism, animated mesh, micro-animations
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
+    gap: 0.875rem;
 }
 
 .answer-btn::before {
@@ -162,17 +290,69 @@ Modern CSS with glassmorphism, animated mesh, micro-animations
 
 .answer-btn:hover:not(:disabled) {
     border-color: oklch(0.65 0.28 270 / 0.5);
-    transform: translateY(-2px);
+    transform: translateX(4px);
     box-shadow: 0 4px 16px oklch(0.65 0.28 270 / 0.12);
 }
 
 .answer-btn:active:not(:disabled) {
-    transform: translateY(0);
+    transform: translateX(0);
 }
 
 .answer-btn:disabled {
     cursor: default;
     opacity: 0.7;
+}
+
+/* --- Answer Badge (A, B, C, D) --- */
+.answer-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: oklch(0.72 0.02 270);
+    background: oklch(1 0 0 / 0.05);
+    border: 1px solid oklch(0.4 0.02 270 / 0.25);
+    transition: all 0.25s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.answer-text {
+    position: relative;
+    z-index: 2;
+}
+
+.answer-btn:hover:not(:disabled) .answer-badge {
+    background: oklch(0.65 0.28 270);
+    color: white;
+    border-color: oklch(0.78 0.18 270);
+    transform: rotate(5deg) scale(1.05);
+}
+
+.answer-btn.correct .answer-badge {
+    background: oklch(0.72 0.19 155) !important;
+    color: white !important;
+    border-color: oklch(0.72 0.19 155) !important;
+}
+
+.answer-btn.wrong .answer-badge {
+    background: oklch(0.62 0.22 25) !important;
+    color: white !important;
+    border-color: oklch(0.62 0.22 25) !important;
+}
+
+/* --- Question Slide Transitions --- */
+.slide-out-left {
+    opacity: 0 !important;
+    transform: translateX(-24px) !important;
+}
+.slide-in-right {
+    opacity: 0 !important;
+    transform: translateX(24px) !important;
 }
 
 /* Correct answer */
@@ -384,10 +564,25 @@ Modern CSS with glassmorphism, animated mesh, micro-animations
     transform: translateY(0);
 }
 
+/* --- Daily Challenge button --- */
+#daily-btn {
+    background: linear-gradient(135deg, oklch(0.76 0.18 55), oklch(0.62 0.22 35));
+    box-shadow: 0 4px 20px oklch(0.62 0.22 35 / 0.25);
+}
+
+#daily-btn:hover {
+    box-shadow: 0 6px 28px oklch(0.62 0.22 35 / 0.35);
+}
+
 /* --- Reduced Motion --- */
 @media (prefers-reduced-motion: reduce) {
-    .mesh-bg {
+    .animate-aurora-blob-1,
+    .animate-aurora-blob-2,
+    .animate-aurora-blob-3,
+    .animate-aurora-blob-4,
+    .animate-aurora-blob-5 {
         animation: none;
+        transform: none;
     }
 
     .animate-fade-in,
@@ -435,13 +630,7 @@ Modern CSS with glassmorphism, animated mesh, micro-animations
     transform: scale(0.9) rotate(15deg);
 }
 
-/* --- Mesh Background (Light) --- */
-html[data-theme="light"] .mesh-bg {
-    background:
-        radial-gradient(ellipse 80% 60% at 20% 30%, oklch(0.80 0.12 270 / 0.35), transparent),
-        radial-gradient(ellipse 60% 50% at 80% 70%, oklch(0.82 0.10 190 / 0.30), transparent),
-        radial-gradient(ellipse 50% 70% at 50% 50%, oklch(0.85 0.08 320 / 0.20), transparent);
-}
+/* (Mesh Background removed in favor of Fluid Aurora Background) */
 
 /* --- Noise (slightly more visible on light) --- */
 html[data-theme="light"] .noise-overlay {
@@ -450,7 +639,7 @@ html[data-theme="light"] .noise-overlay {
 
 /* --- Glassmorphism Card (Light) --- */
 html[data-theme="light"] .quiz-card {
-    background: oklch(0.98 0.005 270 / 0.65);
+    background: linear-gradient(135deg, oklch(0.95 0.03 270 / 0.78), oklch(0.95 0.03 185 / 0.78));
     border-color: oklch(0.70 0.03 270 / 0.25);
     box-shadow:
         0 0 0 1px oklch(1 0 0 / 0.08) inset,
@@ -459,10 +648,17 @@ html[data-theme="light"] .quiz-card {
 }
 
 html[data-theme="light"] .quiz-card:hover {
+    background: linear-gradient(135deg, oklch(0.95 0.03 270 / 0.78), oklch(0.95 0.03 185 / 0.78));
     box-shadow:
         0 0 0 1px oklch(1 0 0 / 0.12) inset,
         0 8px 40px oklch(0.5 0.05 270 / 0.14),
         0 2px 6px oklch(0.5 0.05 270 / 0.10);
+}
+
+/* Info-box details (Light) */
+html[data-theme="light"] .quiz-card .bg-white\/5 {
+    background: oklch(0.93 0.03 170 / 0.45);
+    border-color: oklch(0.78 0.05 170 / 0.25);
 }
 
 /* --- Answer Buttons (Light) --- */
@@ -473,7 +669,7 @@ html[data-theme="light"] .answer-btn {
 }
 
 html[data-theme="light"] .answer-btn::before {
-    background: linear-gradient(135deg, oklch(0.52 0.26 270 / 0.10), oklch(0.55 0.20 190 / 0.08));
+    background: oklch(0.52 0.26 270 / 0.15);
 }
 
 html[data-theme="light"] .answer-btn:hover:not(:disabled) {
@@ -520,6 +716,15 @@ html[data-theme="light"] .retry-btn:hover {
     box-shadow: 0 6px 28px oklch(0.52 0.26 270 / 0.30);
 }
 
+html[data-theme="light"] #daily-btn {
+    background: linear-gradient(135deg, oklch(0.68 0.20 55), oklch(0.55 0.22 35));
+    box-shadow: 0 4px 20px oklch(0.55 0.22 35 / 0.20);
+}
+
+html[data-theme="light"] #daily-btn:hover {
+    box-shadow: 0 6px 28px oklch(0.55 0.22 35 / 0.30);
+}
+
 /* --- Progress bar track (Light) --- */
 html[data-theme="light"] .w-full.h-1\.5.bg-white\/5 {
     background: oklch(0.5 0.03 270 / 0.10);
@@ -532,7 +737,6 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb {
 
 /* --- Smooth body transition --- */
 body,
-.mesh-bg,
 .quiz-card,
 .answer-btn,
 .noise-overlay,

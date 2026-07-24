@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # 1. Applicazione Web PHP 8.2 + Apache
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: codesprint_web
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_NAME: codeSprint_db
+      DB_USER: root
+      DB_PASS: rootpassword
+      QUIZ_API_KEY: qa_sk_eeb339b6b7fe56b5bcdfe81edc9bab5aa279d9ca
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - codesprint_net
+
+  # 2. Database MySQL 8.0
+  db:
+    image: mysql:8.0
+    container_name: codesprint_db
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: codeSprint_db
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - codesprint_net
+
+  # 3. Interfaccia Grafica Gestione Database (phpMyAdmin)
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: codesprint_phpmyadmin
+    restart: always
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      MYSQL_ROOT_PASSWORD: rootpassword
+    depends_on:
+      - db
+    networks:
+      - codesprint_net
+
+networks:
+  codesprint_net:
+    driver: bridge
+
+volumes:
+  mysql_data:

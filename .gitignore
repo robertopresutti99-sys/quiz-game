@@ -20,3 +20,4 @@ out/
 # Agents and local config
 .agents/
 serve.py
+.env

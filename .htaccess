@@ -1,0 +1,30 @@
+# Disabilita il listato delle cartelle
+Options -Indexes
+
+# Abilita il motore di riscrittura degli URL
+RewriteEngine On
+
+# 1. Riscrive /auth a src/php/auth.php per le chiamate del form
+RewriteRule ^auth$ src/php/auth.php [L]
+
+# 2. Riscrive /logout a src/php/logout.php
+RewriteRule ^logout$ src/php/logout.php [L]
+
+# 3. Riscrive /api/questions a src/php/get_questions_api.php per caricare le domande in sicurezza
+RewriteRule ^api/questions$ src/php/get_questions_api.php [L]
+
+# 3. Rimuove l'estensione .php dagli URL generici (es. da /login a /login.php)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^\/]+)/?$ $1.php [L]
+
+# 4. Blocca l'accesso diretto via browser alla cartella src/php/
+# Le riscritture interne di Apache funzioneranno, ma le chiamate dirette dell'utente avranno errore 403.
+RewriteCond %{THE_REQUEST} \s.*/src/php/ [NC]
+RewriteRule ^src/php/ - [F,L]
+
+# 5. Blocca l'accesso a file di log, configurazioni, file .env e database SQL
+<FilesMatch "^\.env$|\.(json|md|gitignore|config|xml|log|sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
